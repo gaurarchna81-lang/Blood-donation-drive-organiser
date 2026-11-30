@@ -1,0 +1,1622 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="PulseConnect - Community Blood Donation Drive Organizer & Donor Management Portal. Every Drop Connects a Life.">
+  <title>PulseConnect – Every Drop Connects a Life</title>
+  <link rel="icon" type="image/svg+xml" href="assets/images/logo.svg">
+
+  <!-- Google Fonts: Plus Jakarta Sans & Outfit -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@400;500;600;700;800&family=Plus+Jakarta+Sans:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+
+  <!-- Font Awesome Icons -->
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" integrity="sha512-iecdLmaskl7CVkqkXNQ/ZH/XLlvWZOJyj7Yy7tcenmpD1ypASozpmT/E0iPtmFIB46ZmdtAc9eNBvH0H/ZpiBw==" crossorigin="anonymous" referrerpolicy="no-referrer">
+
+  <!-- Core CSS Stylesheets -->
+  <link rel="stylesheet" href="css/style.css">
+  <link rel="stylesheet" href="css/components.css">
+  <link rel="stylesheet" href="css/responsive.css">
+</head>
+<body>
+
+  <!-- =========================================================================
+       Navigation Bar
+       ========================================================================= -->
+  <header class="main-navbar" role="banner">
+    <div class="container navbar-container">
+      <a href="#home" class="navbar-brand" aria-label="PulseConnect Home">
+        <div class="brand-icon-wrap">
+          <i class="fa-solid fa-droplet"></i>
+          <span class="brand-pulse-dot" title="Live System Online"></span>
+        </div>
+        <div class="brand-name">Pulse<span>Connect</span></div>
+      </a>
+
+      <!-- Desktop Navigation Links -->
+      <nav aria-label="Main Navigation">
+        <ul class="navbar-nav">
+          <li><a href="#home" class="nav-link active">Home</a></li>
+          <li><a href="#about" class="nav-link">About</a></li>
+          <li><a href="#compatibility" class="nav-link">Compatibility</a></li>
+          <li><a href="#eligibility" class="nav-link">Eligibility</a></li>
+          <li><a href="#register" class="nav-link">Donors</a></li>
+          <li><a href="#camps" class="nav-link">Blood Drives</a></li>
+          <li><a href="#organizer" class="nav-link">Organizers</a></li>
+          <li><a href="#inventory" class="nav-link">Inventory</a></li>
+          <li><a href="#sos" class="nav-link text-danger font-semibold"><i class="fa-solid fa-triangle-exclamation me-1"></i> SOS</a></li>
+        </ul>
+      </nav>
+
+      <!-- Navbar Action Controls -->
+      <div class="navbar-actions">
+        <!-- Dark / Light Theme Toggle -->
+        <button type="button" class="btn-theme-toggle" id="theme-toggle-btn" aria-label="Toggle Dark/Light Mode" title="Toggle Theme">
+          <i class="fa-solid fa-moon"></i>
+        </button>
+
+        <!-- Quick CTA: Post SOS or Book -->
+        <a href="#sos" class="btn btn-sm btn-danger d-none d-md-inline-flex" id="nav-sos-btn">
+          <i class="fa-solid fa-heart-pulse"></i> SOS Board
+        </a>
+
+        <!-- Mobile Drawer Toggle -->
+        <button type="button" class="mobile-nav-toggle" id="mobile-nav-toggle" aria-label="Toggle navigation menu" aria-expanded="false">
+          <i class="fa-solid fa-bars"></i>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <!-- Mobile Navigation Drawer -->
+  <div class="mobile-nav-backdrop" id="mobile-nav-backdrop"></div>
+  <aside class="mobile-nav-menu" id="mobile-nav-menu" aria-label="Mobile Navigation Menu">
+    <div class="mobile-nav-header">
+      <div class="navbar-brand">
+        <div class="brand-icon-wrap"><i class="fa-solid fa-droplet"></i></div>
+        <div class="brand-name">Pulse<span>Connect</span></div>
+      </div>
+      <button type="button" class="modal-close-btn" data-close-modal="mobile-nav-menu" aria-label="Close Mobile Menu">&times;</button>
+    </div>
+    <ul class="mobile-nav-links">
+      <li><a href="#home" class="mobile-nav-link"><i class="fa-solid fa-house"></i> Home</a></li>
+      <li><a href="#about" class="mobile-nav-link"><i class="fa-solid fa-circle-info"></i> About &amp; Workflow</a></li>
+      <li><a href="#compatibility" class="mobile-nav-link"><i class="fa-solid fa-dna"></i> Blood Compatibility</a></li>
+      <li><a href="#eligibility" class="mobile-nav-link"><i class="fa-solid fa-stethoscope"></i> Eligibility Checker</a></li>
+      <li><a href="#register" class="mobile-nav-link"><i class="fa-solid fa-id-card"></i> Donor Registration</a></li>
+      <li><a href="#camps" class="mobile-nav-link"><i class="fa-solid fa-calendar-check"></i> Blood Drives Directory</a></li>
+      <li><a href="#my-appointments" class="mobile-nav-link"><i class="fa-solid fa-ticket"></i> My Appointments</a></li>
+      <li><a href="#organizer" class="mobile-nav-link"><i class="fa-solid fa-people-roof"></i> Organizer Portal</a></li>
+      <li><a href="#inventory" class="mobile-nav-link"><i class="fa-solid fa-boxes-stacked"></i> Blood Inventory</a></li>
+      <li><a href="#sos" class="mobile-nav-link text-danger font-bold"><i class="fa-solid fa-triangle-exclamation text-danger"></i> Emergency SOS Board</a></li>
+    </ul>
+    <div class="mobile-nav-footer">
+      <div class="d-flex justify-content-between align-items-center">
+        <span class="text-sm text-muted" id="theme-toggle-label">Theme Mode</span>
+        <button type="button" class="btn btn-xs btn-outline" onclick="document.getElementById('theme-toggle-btn').click()">
+          <i class="fa-solid fa-circle-half-stroke me-1"></i> Switch
+        </button>
+      </div>
+    </div>
+  </aside>
+
+  <!-- =========================================================================
+       Live Emergency Alert Ticker
+       ========================================================================= -->
+  <div class="emergency-ticker-bar" id="sos-alert-ticker" role="region" aria-label="Live Emergency Blood Shortage Alert Ticker">
+    <div class="container ticker-flex-wrap">
+      <div class="ticker-heading">
+        <i class="fa-solid fa-bullhorn"></i> Emergency Alert
+      </div>
+      <div class="ticker-marquee">
+        <div class="ticker-content" id="sos-ticker-content">
+          <!-- Populated dynamically by sos.js -->
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <main id="main-content">
+    <!-- =======================================================================
+         Module 1: Hero Section & Landing Page
+         ======================================================================= -->
+    <section class="hero-section" id="home">
+      <div class="container hero-grid">
+        <div class="hero-content">
+          <div class="hero-badge animate-fade">
+            <i class="fa-solid fa-heart-pulse"></i> Every Drop Connects a Life
+          </div>
+          <h1 class="hero-title animate-fade">
+            Donate Blood. <span>Save Lives.</span> Build a Healthier Community.
+          </h1>
+          <p class="hero-subtitle animate-fade">
+            Connect with donors, discover nearby blood donation camps, and respond to emergencies through one community-powered platform.
+          </p>
+
+          <div class="hero-cta-group animate-fade">
+            <a href="#register" class="btn btn-primary btn-lg">
+              <i class="fa-solid fa-hand-holding-droplet me-2"></i> Become a Donor
+            </a>
+            <a href="#camps" class="btn btn-secondary btn-lg">
+              <i class="fa-solid fa-compass me-2"></i> Find Blood Drives
+            </a>
+          </div>
+
+          <div class="hero-highlights animate-fade">
+            <div class="highlight-item">
+              <i class="fa-solid fa-circle-check"></i>
+              <span>100% Voluntary &amp; Non-Profit</span>
+            </div>
+            <div class="highlight-item">
+              <i class="fa-solid fa-shield-halved"></i>
+              <span>Privacy-Protected Donor Data</span>
+            </div>
+            <div class="highlight-item">
+              <i class="fa-solid fa-hospital"></i>
+              <span>Real-Time Hospital SOS Sync</span>
+            </div>
+          </div>
+        </div>
+
+        <!-- Hero Showcase Card -->
+        <div class="hero-visual">
+          <div class="hero-floating-badge badge-top-left">
+            <div class="floating-icon icon-heart"><i class="fa-solid fa-heart"></i></div>
+            <div>
+              <div class="text-xs text-muted">Universal Donor</div>
+              <strong class="text-sm">O- Negative Active</strong>
+            </div>
+          </div>
+
+          <div class="hero-card-showcase">
+            <div class="showcase-header">
+              <div>
+                <span class="badge badge-primary mb-1">Live Demo Center</span>
+                <h2 class="showcase-title">PulseConnect Network</h2>
+              </div>
+              <span class="badge badge-success"><i class="fa-solid fa-satellite-dish me-1"></i> Live Hub</span>
+            </div>
+
+            <div class="showcase-stats-row">
+              <div class="mini-stat-card">
+                <span class="mini-stat-val" id="hero-stat-donors">8+</span>
+                <span class="mini-stat-lbl">Active Donors</span>
+              </div>
+              <div class="mini-stat-card">
+                <span class="mini-stat-val" id="hero-stat-camps">6+</span>
+                <span class="mini-stat-lbl">Upcoming Camps</span>
+              </div>
+            </div>
+
+            <div class="hero-emergency-notice">
+              <div class="hero-emergency-icon">
+                <i class="fa-solid fa-truck-medical"></i>
+              </div>
+              <div>
+                <strong class="text-sm d-block text-danger">Emergency Blood Dispatch Ready</strong>
+                <p class="text-xs text-muted mb-0">Direct biological compatibility matching connects verified donors with local hospitals in real time.</p>
+              </div>
+            </div>
+          </div>
+
+          <div class="hero-floating-badge badge-bottom-right">
+            <div class="floating-icon icon-shield"><i class="fa-solid fa-award"></i></div>
+            <div>
+              <div class="text-xs text-muted">College Project</div>
+              <strong class="text-sm">Group Evaluation Ready</strong>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- =======================================================================
+         Module 1: Live Impact Dashboard
+         ======================================================================= -->
+    <section class="impact-dashboard-section" id="impact-dashboard" aria-label="PulseConnect Live Impact Statistics">
+      <div class="container">
+        <div class="impact-grid">
+          <!-- Donors Stat Card -->
+          <div class="impact-stat-card">
+            <div class="impact-stat-icon impact-icon-donors">
+              <i class="fa-solid fa-users"></i>
+            </div>
+            <div>
+              <div class="impact-stat-number" id="stat-total-donors">0</div>
+              <div class="impact-stat-label">Total Registered Donors</div>
+            </div>
+          </div>
+
+          <!-- Camps Stat Card -->
+          <div class="impact-stat-card">
+            <div class="impact-stat-icon impact-icon-camps">
+              <i class="fa-solid fa-hospital-user"></i>
+            </div>
+            <div>
+              <div class="impact-stat-number" id="stat-total-camps">0</div>
+              <div class="impact-stat-label">Blood Donation Camps</div>
+            </div>
+          </div>
+
+          <!-- Appointments Stat Card -->
+          <div class="impact-stat-card">
+            <div class="impact-stat-icon impact-icon-appointments">
+              <i class="fa-solid fa-calendar-check"></i>
+            </div>
+            <div>
+              <div class="impact-stat-number" id="stat-total-appointments">0</div>
+              <div class="impact-stat-label">Successful Appointments</div>
+            </div>
+          </div>
+
+          <!-- SOS Stat Card -->
+          <div class="impact-stat-card">
+            <div class="impact-stat-icon impact-icon-sos">
+              <i class="fa-solid fa-bell"></i>
+            </div>
+            <div>
+              <div class="impact-stat-number" id="stat-active-requests">0</div>
+              <div class="impact-stat-label">Active Emergency Requests</div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- =======================================================================
+         About PulseConnect & Workflow
+         ======================================================================= -->
+    <section class="section-padding bg-main" id="about">
+      <div class="container">
+        <div class="section-header">
+          <div class="section-tag"><i class="fa-solid fa-heart"></i> Why Voluntary Donation</div>
+          <h2 class="section-title">Why Donate Blood?</h2>
+          <p class="section-subtitle">
+            Every two seconds, someone in India requires blood for trauma surgeries, cancer chemotherapy, anemia, or organ transplants. One voluntary donation can save up to three lives.
+          </p>
+        </div>
+
+        <div class="features-grid">
+          <div class="feature-card">
+            <div class="feature-icon-box"><i class="fa-solid fa-shield-virus"></i></div>
+            <h3 class="feature-title">Replenish Critical Reserves</h3>
+            <p class="feature-desc">Blood components cannot be manufactured synthetically. Regular voluntary donations ensure emergency trauma centres have immediate red cell and platelet units available.</p>
+          </div>
+
+          <div class="feature-card">
+            <div class="feature-icon-box"><i class="fa-solid fa-heart-circle-bolt"></i></div>
+            <h3 class="feature-title">Promote Cardiovascular Health</h3>
+            <p class="feature-desc">Donating blood stimulates new blood cell production in the bone marrow, assists in balancing iron stores, and includes a confidential pre-donation wellness check.</p>
+          </div>
+
+          <div class="feature-card">
+            <div class="feature-icon-box"><i class="fa-solid fa-people-carry-box"></i></div>
+            <h3 class="feature-title">Strengthen Community Resilience</h3>
+            <p class="feature-desc">A united network of college clubs, residential welfare associations, and hospital blood banks creates a safety net that protects our friends and families.</p>
+          </div>
+        </div>
+
+        <!-- How PulseConnect Works -->
+        <div class="mt-5 pt-4">
+          <div class="section-header mb-4">
+            <div class="section-tag"><i class="fa-solid fa-diagram-project"></i> Simple 3-Step Process</div>
+            <h2 class="section-title">How PulseConnect Works</h2>
+            <p class="section-subtitle">A seamless pipeline connecting voluntary donors with community camps and emergency medical requests.</p>
+          </div>
+
+          <div class="workflow-steps-wrap">
+            <div class="workflow-step-card">
+              <span class="step-number-badge">1</span>
+              <div class="step-icon-wrap"><i class="fa-solid fa-user-plus"></i></div>
+              <h3 class="step-title">Register as a Donor</h3>
+              <p class="step-desc">Check your preliminary donation eligibility in 60 seconds and register your blood group in our privacy-protected donor directory.</p>
+            </div>
+
+            <div class="workflow-step-card">
+              <span class="step-number-badge">2</span>
+              <div class="step-icon-wrap"><i class="fa-solid fa-calendar-days"></i></div>
+              <h3 class="step-title">Find a Camp or SOS</h3>
+              <p class="step-desc">Explore nearby blood donation camps organized by colleges, NGOs, and hospitals, or view high-urgency SOS transfusion calls.</p>
+            </div>
+
+            <div class="workflow-step-card">
+              <span class="step-number-badge">3</span>
+              <div class="step-icon-wrap"><i class="fa-solid fa-ribbon"></i></div>
+              <h3 class="step-title">Donate Blood &amp; Save Lives</h3>
+              <p class="step-desc">Book your appointment time slot, print your digital pass, visit the verified drive, and complete a life-saving blood donation.</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- =======================================================================
+         Module 2: Blood Group Compatibility Explorer
+         ======================================================================= -->
+    <section class="section-padding bg-surface" id="compatibility">
+      <div class="container">
+        <div class="section-header">
+          <div class="section-tag"><i class="fa-solid fa-dna"></i> Biology &amp; Transfusion Rules</div>
+          <h2 class="section-title">Blood Group Compatibility Explorer</h2>
+          <p class="section-subtitle">
+            Click on any blood group to see standard ABO and Rh red blood cell compatibility rules. Understand which groups you can safely donate to and receive blood from.
+          </p>
+        </div>
+
+        <!-- Clickable 8 Blood Group Cards -->
+        <div class="compat-selector-grid" id="compatibility-group-selector" role="group" aria-label="Select Blood Group">
+          <!-- Populated dynamically by compatibility.js -->
+        </div>
+
+        <!-- Dynamic Compatibility Details (Can Donate To / Can Receive From) -->
+        <div id="compatibility-details">
+          <!-- Populated dynamically by compatibility.js -->
+        </div>
+
+        <!-- 8x8 Visual Compatibility Matrix Table -->
+        <div class="mt-5">
+          <div class="d-flex justify-content-between align-items-center mb-3">
+            <h3 class="font-bold text-lg mb-0"><i class="fa-solid fa-table-cells me-2 text-primary"></i> 8x8 RBC Transfusion Matrix</h3>
+            <span class="text-xs text-muted">Rows = Donor &bull; Columns = Recipient</span>
+          </div>
+          <div id="compatibility-matrix-table-wrap">
+            <!-- Populated dynamically by compatibility.js -->
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- =======================================================================
+         Module 3: Eligibility Checker (Multi-Step Quiz)
+         ======================================================================= -->
+    <section class="section-padding bg-main" id="eligibility">
+      <div class="container">
+        <div class="section-header">
+          <div class="section-tag"><i class="fa-solid fa-stethoscope"></i> Preliminary Self-Check</div>
+          <h2 class="section-title">Interactive Donor Eligibility Checker</h2>
+          <p class="section-subtitle">
+            Answer a few quick questions to determine whether you meet the preliminary baseline criteria for voluntary whole blood donation.
+          </p>
+        </div>
+
+        <div class="eligibility-quiz-card" role="region" aria-label="Donor Eligibility Quiz">
+          <!-- Step Progress Track -->
+          <div class="d-flex justify-content-between align-items-center mb-2">
+            <span class="text-xs font-bold text-muted uppercase tracking-wider" id="eligibility-step-label">Step 1 of 4</span>
+            <span class="text-xs text-muted">Educational Self-Assessment</span>
+          </div>
+          <div class="quiz-progress-track">
+            <div class="quiz-progress-bar" id="eligibility-progress-bar" style="width: 25%;"></div>
+          </div>
+
+          <!-- Dynamic Quiz Question Container -->
+          <div id="eligibility-step-container">
+            <!-- Populated dynamically by eligibility.js -->
+          </div>
+
+          <!-- Quiz Navigation Controls -->
+          <div class="d-flex justify-content-between align-items-center mt-4 pt-3 border-top">
+            <button type="button" class="btn btn-outline" id="quiz-btn-prev" style="display: none;">
+              <i class="fa-solid fa-arrow-left me-2"></i> Previous
+            </button>
+            <button type="button" class="btn btn-outline-danger" id="quiz-btn-reset" style="display: none;">
+              <i class="fa-solid fa-rotate-left me-1"></i> Start Over
+            </button>
+            <button type="button" class="btn btn-primary" id="quiz-btn-next">
+              Next Step <i class="fa-solid fa-arrow-right ms-2"></i>
+            </button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- =======================================================================
+         Module 3: Donor Registration & Registered Donor Directory
+         ======================================================================= -->
+    <section class="section-padding bg-surface" id="register">
+      <div class="container">
+        <div class="section-header">
+          <div class="section-tag"><i class="fa-solid fa-id-card"></i> Join the Lifesaver Network</div>
+          <h2 class="section-title">Donor Registration Portal</h2>
+          <p class="section-subtitle">
+            Register as a voluntary blood donor. Your contact details are securely protected in the public directory and will only be used for simulated demo alerts.
+          </p>
+        </div>
+
+        <div class="row" style="display: grid; grid-template-columns: 1fr 1.6fr; gap: 2.5rem; align-items: start;">
+          <!-- Registration Form Card -->
+          <div class="card p-4" style="background: var(--bg-surface); border: 1px solid var(--border-color); border-radius: var(--radius-xl); box-shadow: var(--shadow-md);">
+            <div class="d-flex align-items-center gap-3 mb-3 pb-2 border-bottom">
+              <div class="brand-icon-wrap" style="width: 36px; height: 36px; font-size: 1rem;"><i class="fa-solid fa-user-plus"></i></div>
+              <div>
+                <h3 class="font-bold text-lg mb-0">Register as a Donor</h3>
+                <span class="text-xs text-muted">Join our local life-saving registry</span>
+              </div>
+            </div>
+
+            <form id="donor-registration-form" novalidate>
+              <div class="form-group">
+                <label for="donor-reg-name" class="form-label">Full Name *</label>
+                <input type="text" id="donor-reg-name" name="name" class="form-control" placeholder="e.g. Rahul Verma" required>
+              </div>
+
+              <div class="form-group" style="display: grid; grid-template-columns: 1fr 1fr; gap: 1rem;">
+                <div>
+                  <label for="donor-reg-email" class="form-label">Email Address *</label>
+                  <input type="email" id="donor-reg-email" name="email" class="form-control" placeholder="rahul@example.com" required>
+                </div>
+                <div>
+                  <label for="donor-reg-phone" class="form-label">Phone (+91) *</label>
+                  <input type="tel" id="donor-reg-phone" name="phone" class="form-control" placeholder="98XXXXXXXX" maxlength="10" required>
+                </div>
+              </div>
+
+              <div class="form-group" style="display: grid; grid-template-columns: 1fr 1fr 1fr; gap: 0.75rem;">
+                <div>
+                  <label for="donor-reg-blood" class="form-label">Blood Group *</label>
+                  <select id="donor-reg-blood" name="bloodGroup" class="form-select" required>
+                    <option value="">Choose...</option>
+                    <option value="A+">A+</option>
+                    <option value="A-">A-</option>
+                    <option value="B+">B+</option>
+                    <option value="B-">B-</option>
+                    <option value="AB+">AB+</option>
+                    <option value="AB-">AB-</option>
+                    <option value="O+">O+</option>
+                    <option value="O-">O-</option>
+                  </select>
+                </div>
+                <div>
+                  <label for="donor-reg-age" class="form-label">Age (18-65) *</label>
+                  <input type="number" id="donor-reg-age" name="age" class="form-control" min="18" max="65" placeholder="24" required>
+                </div>
+                <div>
+                  <label for="donor-reg-weight" class="form-label">Weight (kg) *</label>
+                  <input type="number" id="donor-reg-weight" name="weight" class="form-control" min="50" max="180" placeholder="62" required>
+                </div>
+              </div>
+
+              <div class="form-group" style="display: grid; grid-template-columns: 1fr 1fr; gap: 1rem;">
+                <div>
+                  <label for="donor-reg-city" class="form-label">City *</label>
+                  <input type="text" id="donor-reg-city" name="city" class="form-control" placeholder="e.g. Mumbai" required>
+                </div>
+                <div>
+                  <label for="donor-reg-pin" class="form-label">PIN Code (6 digits) *</label>
+                  <input type="text" id="donor-reg-pin" name="pinCode" class="form-control" placeholder="400001" maxlength="6" required>
+                </div>
+              </div>
+
+              <div class="form-group" style="display: grid; grid-template-columns: 1fr 1fr; gap: 1rem;">
+                <div>
+                  <label for="donor-reg-last-date" class="form-label">Last Donation Date</label>
+                  <input type="date" id="donor-reg-last-date" name="lastDonationDate" class="form-control" max="2026-11-17">
+                </div>
+                <div>
+                  <label for="donor-reg-status" class="form-label">Availability Status</label>
+                  <select id="donor-reg-status" name="availabilityStatus" class="form-select">
+                    <option value="Available">Available to Donate</option>
+                    <option value="Busy">Currently Busy</option>
+                    <option value="Recently Donated">Recently Donated</option>
+                  </select>
+                </div>
+              </div>
+
+              <div class="form-group">
+                <label for="donor-reg-gender" class="form-label">Gender (Optional)</label>
+                <select id="donor-reg-gender" name="gender" class="form-select">
+                  <option value="Male">Male</option>
+                  <option value="Female">Female</option>
+                  <option value="Other">Other</option>
+                  <option value="Prefer not to say">Prefer not to say</option>
+                </select>
+              </div>
+
+              <button type="submit" class="btn btn-primary btn-lg w-100 mt-2">
+                <i class="fa-solid fa-heart me-2"></i> Register as Voluntary Donor
+              </button>
+            </form>
+          </div>
+
+          <!-- Registered Donor Directory Section -->
+          <div id="donors-directory">
+            <div class="filter-bar-card mb-3">
+              <div class="d-flex justify-content-between align-items-center mb-3">
+                <h3 class="font-bold text-lg mb-0"><i class="fa-solid fa-users me-2 text-primary"></i> Registered Donors Directory</h3>
+                <span class="badge badge-primary" id="donor-count-badge">0 Donors Found</span>
+              </div>
+
+              <div class="filter-grid">
+                <div class="search-input-wrap">
+                  <i class="fa-solid fa-magnifying-glass"></i>
+                  <input type="text" class="form-control" id="donor-search-input" placeholder="Search by name, city, or PIN...">
+                </div>
+
+                <div>
+                  <select class="form-select" id="donor-filter-blood">
+                    <option value="all">All Blood Groups</option>
+                    <option value="A+">A+</option>
+                    <option value="A-">A-</option>
+                    <option value="B+">B+</option>
+                    <option value="B-">B-</option>
+                    <option value="AB+">AB+</option>
+                    <option value="AB-">AB-</option>
+                    <option value="O+">O+</option>
+                    <option value="O-">O-</option>
+                  </select>
+                </div>
+
+                <div>
+                  <select class="form-select" id="donor-filter-status">
+                    <option value="all">All Availability</option>
+                    <option value="Available">Available Only</option>
+                    <option value="Busy">Busy</option>
+                    <option value="Recently Donated">Recently Donated</option>
+                  </select>
+                </div>
+
+                <div>
+                  <select class="form-select" id="donor-filter-city">
+                    <option value="all">All Cities</option>
+                  </select>
+                </div>
+
+                <div>
+                  <button type="button" class="btn btn-outline" id="donor-filter-reset" title="Reset Filters">
+                    <i class="fa-solid fa-rotate-left"></i>
+                  </button>
+                </div>
+              </div>
+            </div>
+
+            <!-- Donor Directory Table -->
+            <div class="table-responsive" style="background: var(--bg-surface); border: 1px solid var(--border-color); border-radius: var(--radius-lg); box-shadow: var(--shadow-sm);">
+              <table class="table" id="donor-directory-table">
+                <thead>
+                  <tr>
+                    <th>Donor Name</th>
+                    <th>Blood Group</th>
+                    <th>Location</th>
+                    <th>Contact (Masked)</th>
+                    <th>Status</th>
+                    <th>Actions (Demo)</th>
+                  </tr>
+                </thead>
+                <tbody id="donor-table-body">
+                  <!-- Populated dynamically by donors.js -->
+                </tbody>
+              </table>
+            </div>
+
+            <div class="empty-state" id="donor-empty-state" style="display: none;">
+              <div class="empty-icon"><i class="fa-solid fa-user-slash"></i></div>
+              <h4 class="empty-title">No Donors Match Your Filter Criteria</h4>
+              <p class="empty-desc">Try clearing your filters or search terms to view all registered lifesavers.</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- =======================================================================
+         Module 4: Blood Donation Camps Directory
+         ======================================================================= -->
+    <section class="section-padding bg-main" id="camps">
+      <div class="container">
+        <div class="section-header">
+          <div class="section-tag"><i class="fa-solid fa-hospital-user"></i> Community Drives</div>
+          <h2 class="section-title">Blood Donation Camps Directory</h2>
+          <p class="section-subtitle">
+            Discover and participate in verified voluntary blood drives hosted across colleges, hospitals, community centres, and residential societies.
+          </p>
+        </div>
+
+        <!-- Camps Filter & Search Bar -->
+        <div class="filter-bar-card">
+          <div class="filter-grid">
+            <div class="search-input-wrap">
+              <i class="fa-solid fa-magnifying-glass"></i>
+              <input type="text" class="form-control" id="camp-search-input" placeholder="Search drives by name, venue, city, or PIN...">
+            </div>
+
+            <div>
+              <select class="form-select" id="camp-filter-city">
+                <option value="all">All Cities</option>
+              </select>
+            </div>
+
+            <div>
+              <select class="form-select" id="camp-filter-category">
+                <option value="all">All Host Categories</option>
+                <option value="College">College / University</option>
+                <option value="Hospital">Hospital / Blood Bank</option>
+                <option value="Community">Community / NGO</option>
+                <option value="Residential">Residential Society</option>
+              </select>
+            </div>
+
+            <div>
+              <select class="form-select" id="camp-filter-date">
+                <option value="all">All Dates</option>
+                <option value="today">Today's Drives</option>
+                <option value="this-week">Next 7 Days</option>
+                <option value="upcoming">All Upcoming</option>
+                <option value="past">Past / Completed</option>
+              </select>
+            </div>
+
+            <div>
+              <button type="button" class="btn btn-outline" id="camp-filter-reset" title="Reset Filters">
+                <i class="fa-solid fa-rotate-left"></i>
+              </button>
+            </div>
+          </div>
+
+          <div class="d-flex justify-content-between align-items-center mt-3 pt-2 border-top text-xs text-muted">
+            <span id="camps-count-badge">6 Drives Available</span>
+            <div class="d-flex align-items-center gap-2">
+              <span>Sort by:</span>
+              <select class="form-select form-select-sm" id="camp-sort-select" style="width: auto; padding: 0.2rem 0.5rem; font-size: 0.75rem;">
+                <option value="date-asc">Date (Earliest First)</option>
+                <option value="date-desc">Date (Latest First)</option>
+                <option value="slots-desc">Most Available Slots</option>
+                <option value="target-desc">Highest Target Units</option>
+              </select>
+            </div>
+          </div>
+        </div>
+
+        <!-- Camps Cards Grid -->
+        <div class="camps-cards-grid" id="camps-cards-container">
+          <!-- Populated dynamically by drives.js -->
+        </div>
+
+        <div class="empty-state" id="camps-empty-state" style="display: none;">
+          <div class="empty-icon"><i class="fa-solid fa-calendar-xmark"></i></div>
+          <h4 class="empty-title">No Blood Donation Camps Found</h4>
+          <p class="empty-desc">No scheduled drives match your selected filters. Try broadening your location or date parameters.</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- =======================================================================
+         Module 5: My Appointments Portal
+         ======================================================================= -->
+    <section class="section-padding bg-surface" id="my-appointments">
+      <div class="container">
+        <div class="section-header">
+          <div class="section-tag"><i class="fa-solid fa-ticket"></i> Self-Service</div>
+          <h2 class="section-title">My Appointments &amp; Passes</h2>
+          <p class="section-subtitle">
+            Manage your booked donation slots, download or print your digital passes, or release appointment slots if your schedule changes.
+          </p>
+        </div>
+
+        <div id="my-appointments-list" style="display: grid; grid-template-columns: repeat(2, 1fr); gap: 1.5rem;">
+          <!-- Populated dynamically by bookings.js -->
+        </div>
+
+        <div class="empty-state" id="my-appointments-empty" style="display: none;">
+          <div class="empty-icon"><i class="fa-regular fa-calendar-plus"></i></div>
+          <h4 class="empty-title">No Appointments Booked Yet</h4>
+          <p class="empty-desc">Select an upcoming drive from the camps directory to reserve your donation slot and receive an instant digital pass.</p>
+          <div class="mt-3">
+            <a href="#camps" class="btn btn-primary"><i class="fa-solid fa-calendar-check me-2"></i> Browse Donation Camps</a>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- =======================================================================
+         Module 6: Community Organizer Dashboard
+         ======================================================================= -->
+    <section class="section-padding bg-main" id="organizer">
+      <div class="container">
+        <div class="section-header">
+          <div class="section-tag"><i class="fa-solid fa-people-roof"></i> For NGOs &amp; Institutions</div>
+          <h2 class="section-title">Community Organizer Portal</h2>
+          <p class="section-subtitle">
+            Host a voluntary blood drive in your college, workplace, or residential community. Publish camp details directly to our central directory.
+          </p>
+        </div>
+
+        <!-- Organizer KPI Statistics Grid -->
+        <div class="organizer-kpi-grid">
+          <div class="org-kpi-card">
+            <div class="org-kpi-val" id="org-kpi-total-camps">0</div>
+            <div class="org-kpi-lbl">Total Drives Published</div>
+          </div>
+          <div class="org-kpi-card">
+            <div class="org-kpi-val" id="org-kpi-total-bookings">0</div>
+            <div class="org-kpi-lbl">Total Donor Bookings</div>
+          </div>
+          <div class="org-kpi-card">
+            <div class="org-kpi-val" id="org-kpi-available-slots">0</div>
+            <div class="org-kpi-lbl">Available Slots</div>
+          </div>
+          <div class="org-kpi-card">
+            <div class="org-kpi-val" id="org-kpi-target-units">0</div>
+            <div class="org-kpi-lbl">Target Blood Units</div>
+          </div>
+          <div class="org-kpi-card">
+            <div class="org-kpi-val" id="org-kpi-volunteers">0</div>
+            <div class="org-kpi-lbl">Volunteers Deployed</div>
+          </div>
+        </div>
+
+        <div style="display: grid; grid-template-columns: 1fr 1.6fr; gap: 2.5rem; align-items: start;">
+          <!-- Publish Camp Form -->
+          <div class="card p-4" style="background: var(--bg-surface); border: 1px solid var(--border-color); border-radius: var(--radius-xl); box-shadow: var(--shadow-md);">
+            <div class="d-flex align-items-center gap-3 mb-3 pb-2 border-bottom">
+              <div class="brand-icon-wrap" style="width: 36px; height: 36px; font-size: 1rem;"><i class="fa-solid fa-bullhorn"></i></div>
+              <div>
+                <h3 class="font-bold text-lg mb-0">Publish Blood Drive</h3>
+                <span class="text-xs text-muted">Demo Organizer Form</span>
+              </div>
+            </div>
+
+            <form id="organizer-publish-camp-form" novalidate>
+              <div class="form-group" style="display: grid; grid-template-columns: 1fr 1fr; gap: 1rem;">
+                <div>
+                  <label class="form-label">Organization Name *</label>
+                  <input type="text" name="organizationName" class="form-control" placeholder="e.g. Red Cross Youth" required>
+                </div>
+                <div>
+                  <label class="form-label">Organizer Name *</label>
+                  <input type="text" name="organizerName" class="form-control" placeholder="e.g. Prof. Banerjee" required>
+                </div>
+              </div>
+
+              <div class="form-group" style="display: grid; grid-template-columns: 1fr 1fr; gap: 1rem;">
+                <div>
+                  <label class="form-label">Organizer Email *</label>
+                  <input type="email" name="email" class="form-control" placeholder="org@techuniv.edu.in" required>
+                </div>
+                <div>
+                  <label class="form-label">Contact Number *</label>
+                  <input type="tel" name="phone" class="form-control" placeholder="98XXXXXXXX" maxlength="10" required>
+                </div>
+              </div>
+
+              <div class="form-group">
+                <label class="form-label">Drive Title / Campaign Name *</label>
+                <input type="text" name="campTitle" class="form-control" placeholder="e.g. Annual Campus Mega Blood Drive" required>
+              </div>
+
+              <div class="form-group" style="display: grid; grid-template-columns: 1fr 1fr; gap: 1rem;">
+                <div>
+                  <label class="form-label">Organization Type *</label>
+                  <select name="organizationType" class="form-select">
+                    <option value="College">College / University</option>
+                    <option value="Hospital">Hospital / Blood Bank</option>
+                    <option value="Community">Community Center / NGO</option>
+                    <option value="Residential">Residential Welfare Society</option>
+                  </select>
+                </div>
+                <div>
+                  <label class="form-label">Drive Date (Upcoming) *</label>
+                  <input type="date" name="campDate" class="form-control" required>
+                </div>
+              </div>
+
+              <div class="form-group">
+                <label class="form-label">Venue / Exact Address *</label>
+                <input type="text" name="venue" class="form-control" placeholder="e.g. Central Auditorium, North Campus" required>
+              </div>
+
+              <div class="form-group" style="display: grid; grid-template-columns: 1fr 1fr; gap: 1rem;">
+                <div>
+                  <label class="form-label">City *</label>
+                  <input type="text" name="city" class="form-control" placeholder="e.g. Mumbai" required>
+                </div>
+                <div>
+                  <label class="form-label">PIN Code *</label>
+                  <input type="text" name="pinCode" class="form-control" placeholder="400032" maxlength="6" required>
+                </div>
+              </div>
+
+              <div class="form-group" style="display: grid; grid-template-columns: 1fr 1fr; gap: 1rem;">
+                <div>
+                  <label class="form-label">Starting Time *</label>
+                  <input type="time" name="startTime" class="form-control" value="09:00" required>
+                </div>
+                <div>
+                  <label class="form-label">Ending Time *</label>
+                  <input type="time" name="endTime" class="form-control" value="17:00" required>
+                </div>
+              </div>
+
+              <div class="form-group" style="display: grid; grid-template-columns: 1fr 1fr 1fr; gap: 0.75rem;">
+                <div>
+                  <label class="form-label">Target Units *</label>
+                  <input type="number" name="targetUnits" class="form-control" min="10" placeholder="100" required>
+                </div>
+                <div>
+                  <label class="form-label">Total Slots *</label>
+                  <input type="number" name="totalSlots" class="form-control" min="10" placeholder="50" required>
+                </div>
+                <div>
+                  <label class="form-label">Volunteers</label>
+                  <input type="number" name="volunteersNeeded" class="form-control" min="1" placeholder="10">
+                </div>
+              </div>
+
+              <div class="form-group">
+                <label class="form-label">Drive Description &amp; Instructions</label>
+                <textarea name="description" class="form-control" placeholder="Provide guidelines, refreshments info, or partner blood bank details..."></textarea>
+              </div>
+
+              <button type="submit" class="btn btn-primary btn-lg w-100">
+                <i class="fa-solid fa-plus-circle me-2"></i> Publish Blood Drive
+              </button>
+            </form>
+          </div>
+
+          <!-- Organizer Published Camps Table -->
+          <div>
+            <div class="d-flex justify-content-between align-items-center mb-3">
+              <h3 class="font-bold text-lg mb-0"><i class="fa-solid fa-list-check me-2 text-primary"></i> Manage Published Drives</h3>
+              <span class="text-xs text-muted">Real-time sync with main directory</span>
+            </div>
+
+            <div class="table-responsive" style="background: var(--bg-surface); border: 1px solid var(--border-color); border-radius: var(--radius-lg); box-shadow: var(--shadow-sm);">
+              <table class="table">
+                <thead>
+                  <tr>
+                    <th>Camp Title</th>
+                    <th>Date &amp; Hours</th>
+                    <th>City &amp; Venue</th>
+                    <th>Slots Booked</th>
+                    <th>Status</th>
+                    <th>Action</th>
+                  </tr>
+                </thead>
+                <tbody id="organizer-camps-table-body">
+                  <!-- Populated dynamically by organizer.js -->
+                </tbody>
+              </table>
+            </div>
+
+            <div class="compat-disclaimer-card mt-3">
+              <i class="fa-solid fa-shield-halved"></i>
+              <div>
+                <strong>Organizer Simulation Note:</strong>
+                Camp publishing in this academic portal functions without a login barrier to facilitate viva evaluation. Any created camp appears immediately in the main public directory and persists in your browser's localStorage.
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- =======================================================================
+         Module 7: Live Blood Inventory Management Dashboard
+         ======================================================================= -->
+    <section class="section-padding bg-surface" id="inventory">
+      <div class="container">
+        <div class="section-header">
+          <div class="section-tag"><i class="fa-solid fa-boxes-stacked"></i> Real-Time Stocks</div>
+          <h2 class="section-title">Live Blood Inventory Dashboard</h2>
+          <p class="section-subtitle">
+            Monitor real-time simulated reserves across all eight ABO/Rh blood groups. Color-coded thresholds highlight critical shortages and sufficient reserves.
+          </p>
+        </div>
+
+        <!-- Inventory Summary Metrics -->
+        <div style="display: grid; grid-template-columns: repeat(4, 1fr); gap: 1.25rem; margin-bottom: 2rem;">
+          <div class="org-kpi-card">
+            <div class="org-kpi-val" id="inv-stat-total-units">0</div>
+            <div class="org-kpi-lbl">Total Blood Units In Stock</div>
+          </div>
+          <div class="org-kpi-card" style="border-left: 4px solid var(--danger);">
+            <div class="org-kpi-val text-danger" id="inv-stat-critical-count">0</div>
+            <div class="org-kpi-lbl">Critical Shortages (&le; 5 units)</div>
+          </div>
+          <div class="org-kpi-card" style="border-left: 4px solid var(--warning);">
+            <div class="org-kpi-val text-warning" id="inv-stat-moderate-count">0</div>
+            <div class="org-kpi-lbl">Moderate Reserves (6-15 units)</div>
+          </div>
+          <div class="org-kpi-card" style="border-left: 4px solid var(--success);">
+            <div class="org-kpi-val text-success" id="inv-stat-sufficient-count">0</div>
+            <div class="org-kpi-lbl">Sufficient Stocks (&gt; 15 units)</div>
+          </div>
+        </div>
+
+        <!-- 8 Blood Group Cards Grid -->
+        <div class="inventory-grid" id="inventory-cards-grid">
+          <!-- Populated dynamically by inventory.js -->
+        </div>
+
+        <!-- Admin Stock Adjustment Panel & Transaction Log -->
+        <div style="display: grid; grid-template-columns: 1fr 1.5fr; gap: 2rem; margin-top: 1rem; align-items: start;">
+          <!-- Admin Form -->
+          <div class="card p-4" style="background: var(--bg-surface-alt); border: 1px solid var(--border-color); border-radius: var(--radius-lg);">
+            <h4 class="font-bold mb-3"><i class="fa-solid fa-sliders me-2 text-primary"></i> Demo Admin Stock Adjustments</h4>
+            <p class="text-xs text-muted mb-3">Simulate intake from donation camps or hospital dispatch transfusions.</p>
+
+            <form id="inv-admin-control-form">
+              <div class="form-group" style="display: grid; grid-template-columns: 1fr 1fr; gap: 1rem;">
+                <div>
+                  <label class="form-label">Blood Group</label>
+                  <select id="inv-admin-blood-group" name="bloodGroup" class="form-select">
+                    <!-- Populated dynamically -->
+                  </select>
+                </div>
+                <div>
+                  <label class="form-label">Operation</label>
+                  <select name="action" class="form-select">
+                    <option value="add">+ Add Stock (Inflow)</option>
+                    <option value="remove">- Dispatch (Outflow)</option>
+                    <option value="set">= Set Exact Units</option>
+                  </select>
+                </div>
+              </div>
+
+              <div class="form-group">
+                <label class="form-label">Number of Blood Units</label>
+                <input type="number" name="units" class="form-control" min="1" max="100" placeholder="e.g. 5" required>
+              </div>
+
+              <div class="form-group">
+                <label class="form-label">Reason / Reference Note</label>
+                <input type="text" name="note" class="form-control" placeholder="e.g. Emergency trauma dispatch / Camp collection">
+              </div>
+
+              <button type="submit" class="btn btn-primary w-100">
+                <i class="fa-solid fa-arrows-rotate me-2"></i> Update Inventory Value
+              </button>
+            </form>
+          </div>
+
+          <!-- Transaction Log -->
+          <div>
+            <h4 class="font-bold mb-3"><i class="fa-solid fa-clock-rotate-left me-2 text-primary"></i> Recent Inventory Log</h4>
+            <div class="table-responsive" style="background: var(--bg-surface); border: 1px solid var(--border-color); border-radius: var(--radius-lg);">
+              <table class="table">
+                <thead>
+                  <tr>
+                    <th>Tx ID</th>
+                    <th>Group</th>
+                    <th>Action</th>
+                    <th>Reference</th>
+                    <th>Date</th>
+                  </tr>
+                </thead>
+                <tbody id="inv-transaction-log-body">
+                  <!-- Populated dynamically by inventory.js -->
+                </tbody>
+              </table>
+            </div>
+          </div>
+        </div>
+
+        <div class="compat-disclaimer-card mt-4">
+          <i class="fa-solid fa-triangle-exclamation"></i>
+          <div>
+            <strong>Educational Demonstration Notice:</strong>
+            The blood inventory counters above represent simulated mock data for academic demonstration and viva assessment. They do not mirror real hospital blood bank reserves or guarantee clinical availability.
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- =======================================================================
+         Module 8: Emergency SOS Blood Request System
+         ======================================================================= -->
+    <section class="section-padding bg-main" id="sos">
+      <div class="container">
+        <div class="section-header">
+          <div class="section-tag" style="background: var(--danger-bg); color: var(--danger);"><i class="fa-solid fa-heart-pulse"></i> Critical Response</div>
+          <h2 class="section-title">Emergency SOS Blood Requests</h2>
+          <p class="section-subtitle">
+            Community emergency board for urgent transfusion requirements. Match patients with biologically compatible donors in the same city.
+          </p>
+        </div>
+
+        <!-- SOS Filter & Post Action Bar -->
+        <div class="filter-bar-card">
+          <div class="d-flex justify-content-between align-items-center mb-3">
+            <span class="badge badge-danger" id="sos-count-badge">0 SOS Requests</span>
+            <button type="button" class="btn btn-danger btn-sm" onclick="PulseUtils.openModal('sos-request-modal')">
+              <i class="fa-solid fa-plus-circle me-1"></i> Post Emergency SOS Request
+            </button>
+          </div>
+
+          <div class="filter-grid">
+            <div class="search-input-wrap">
+              <i class="fa-solid fa-magnifying-glass"></i>
+              <input type="text" class="form-control" id="sos-search-city" placeholder="Search by hospital name or city...">
+            </div>
+
+            <div>
+              <select class="form-select" id="sos-filter-blood">
+                <option value="all">All Blood Groups</option>
+                <option value="O-">O- (Critical)</option>
+                <option value="O+">O+</option>
+                <option value="A-">A-</option>
+                <option value="A+">A+</option>
+                <option value="B-">B-</option>
+                <option value="B+">B+</option>
+                <option value="AB-">AB-</option>
+                <option value="AB+">AB+</option>
+              </select>
+            </div>
+
+            <div>
+              <select class="form-select" id="sos-filter-urgency">
+                <option value="all">All Urgency Levels</option>
+                <option value="Critical">Critical (Immediate)</option>
+                <option value="High">High Urgency</option>
+                <option value="Moderate">Moderate</option>
+              </select>
+            </div>
+
+            <div>
+              <select class="form-select" id="sos-filter-status">
+                <option value="all">All Statuses</option>
+                <option value="Pending">Pending</option>
+                <option value="Donor Found">Donor Found</option>
+                <option value="Fulfilled">Fulfilled</option>
+                <option value="Closed">Closed</option>
+              </select>
+            </div>
+
+            <div>
+              <button type="button" class="btn btn-outline" id="sos-filter-reset" title="Reset Filters">
+                <i class="fa-solid fa-rotate-left"></i>
+              </button>
+            </div>
+          </div>
+        </div>
+
+        <!-- SOS Cards Grid -->
+        <div class="sos-cards-grid" id="sos-cards-container">
+          <!-- Populated dynamically by sos.js -->
+        </div>
+
+        <div class="empty-state" id="sos-empty-state" style="display: none;">
+          <div class="empty-icon text-success"><i class="fa-solid fa-shield-heart"></i></div>
+          <h4 class="empty-title">No Emergency Requests Found</h4>
+          <p class="empty-desc">No active emergency blood requests match your selected filters.</p>
+        </div>
+
+        <div class="compat-disclaimer-card mt-4">
+          <i class="fa-solid fa-user-doctor"></i>
+          <div>
+            <strong>Emergency Matching Disclaimer:</strong>
+            The "Find Compatible Donors" matcher tool identifies registered donors based on theoretical red blood cell ABO/Rh compatibility and city proximity. It does not certify that a donor is medically fit or legally cleared. Licensed blood banks must always perform physical crossmatch and serological testing before transfusion.
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- =======================================================================
+         Central LocalStorage Database Management Bar
+         ======================================================================= -->
+    <section class="section-padding-sm bg-surface border-top border-bottom" id="database-admin">
+      <div class="container">
+        <div class="d-flex flex-wrap align-items-center justify-content-between gap-3">
+          <div>
+            <h4 class="font-bold text-base mb-1"><i class="fa-solid fa-database text-primary me-2"></i> Central LocalStorage Data Engine</h4>
+            <p class="text-xs text-muted mb-0">Client-side database management &bull; Fully persistent across browser refreshes</p>
+          </div>
+          <div class="d-flex flex-wrap gap-2">
+            <button type="button" class="btn btn-sm btn-outline" id="admin-btn-export-json">
+              <i class="fa-solid fa-file-export me-1"></i> Export Data (JSON)
+            </button>
+            <label class="btn btn-sm btn-outline mb-0" style="cursor: pointer;">
+              <i class="fa-solid fa-file-import me-1"></i> Import JSON
+              <input type="file" id="admin-file-import-json" accept=".json" style="display: none;">
+            </label>
+            <button type="button" class="btn btn-sm btn-outline-danger" id="admin-btn-reset-data">
+              <i class="fa-solid fa-arrow-rotate-left me-1"></i> Reset Demo Records
+            </button>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- =========================================================================
+       Footer
+       ========================================================================= -->
+  <footer class="site-footer" role="contentinfo">
+    <div class="container">
+      <div class="footer-grid">
+        <div>
+          <div class="footer-brand-title">Pulse<span style="color: var(--primary);">Connect</span></div>
+          <p class="footer-desc">
+            Community Blood Donation Drive Organizer &amp; Donor Management Portal. Built for academic evaluation, featuring 8 interactive modules, real-time blood compatibility calculations, and persistent localStorage data.
+          </p>
+          <div class="d-flex gap-2">
+            <span class="badge badge-primary">HTML5</span>
+            <span class="badge badge-primary">CSS3</span>
+            <span class="badge badge-primary">Vanilla JS</span>
+            <span class="badge badge-primary">localStorage</span>
+          </div>
+        </div>
+
+        <div>
+          <h4 class="footer-heading">Platform Modules</h4>
+          <ul class="footer-links">
+            <li><a href="#compatibility">Compatibility Matrix</a></li>
+            <li><a href="#eligibility">Eligibility Quiz</a></li>
+            <li><a href="#register">Donor Registration</a></li>
+            <li><a href="#camps">Blood Donation Camps</a></li>
+            <li><a href="#my-appointments">My Appointments</a></li>
+          </ul>
+        </div>
+
+        <div>
+          <h4 class="footer-heading">Administration</h4>
+          <ul class="footer-links">
+            <li><a href="#organizer">Organizer Portal</a></li>
+            <li><a href="#inventory">Blood Bank Inventory</a></li>
+            <li><a href="#sos">Emergency SOS Board</a></li>
+            <li><a href="#database-admin">Backup &amp; Export JSON</a></li>
+          </ul>
+        </div>
+
+        <div>
+          <h4 class="footer-heading">Academic Team Credits</h4>
+          <p class="text-xs text-muted mb-2">College Group Project Distribution:</p>
+          <ul class="footer-links text-xs">
+            <li><strong>Member 1:</strong> UI, Hero, Styling &amp; Compatibility Matrix</li>
+            <li><strong>Member 2:</strong> Camps Directory &amp; Appointment Booking</li>
+            <li><strong>Member 3:</strong> Donor Portal &amp; Eligibility Checker</li>
+            <li><strong>Member 4:</strong> Organizer, SOS &amp; Blood Inventory</li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="footer-bottom-bar">
+        <div>&copy; 2026 PulseConnect &bull; Every Drop Connects a Life &bull; Academic Open Source Project</div>
+        <div class="text-xs text-muted">
+          Designed for GitHub Pages, Vercel &amp; Netlify Hosting &bull; Medical Disclaimer: For illustrative evaluation only.
+        </div>
+      </div>
+    </div>
+  </footer>
+
+  <!-- Back to Top Button -->
+  <button type="button" class="btn-back-to-top" id="back-to-top-btn" aria-label="Back to top">
+    <i class="fa-solid fa-arrow-up"></i>
+  </button>
+
+  <!-- =========================================================================
+       MODALS
+       ========================================================================= -->
+
+  <!-- Modal 1: Camp Full Details Modal -->
+  <div class="modal-backdrop" id="camp-details-modal" role="dialog" aria-modal="true" aria-hidden="true">
+    <div class="modal-dialog modal-lg">
+      <div class="modal-header">
+        <h3 class="modal-title" id="modal-camp-title">Blood Donation Camp Details</h3>
+        <button type="button" class="modal-close-btn" data-close-modal="camp-details-modal">&times;</button>
+      </div>
+      <div class="modal-body">
+        <div class="mb-3">
+          <span class="badge badge-primary mb-2" id="modal-camp-category">Community Blood Drive</span>
+          <p class="text-sm text-muted mb-2"><i class="fa-solid fa-user-tie me-1"></i> Organizer: <strong id="modal-camp-org"></strong></p>
+        </div>
+
+        <div class="card p-3 mb-3" style="background: var(--bg-surface-alt); border-radius: var(--radius-md);">
+          <div class="d-flex flex-column gap-2 text-sm">
+            <div><i class="fa-solid fa-location-dot text-primary me-2"></i> <strong>Venue:</strong> <span id="modal-camp-venue"></span></div>
+            <div><i class="fa-solid fa-calendar-days text-primary me-2"></i> <strong>Date &amp; Hours:</strong> <span id="modal-camp-datetime"></span></div>
+            <div><i class="fa-solid fa-bullseye text-primary me-2"></i> <strong>Target Collection:</strong> <span id="modal-camp-target"></span></div>
+            <div><i class="fa-solid fa-chair text-primary me-2"></i> <strong>Available Capacity:</strong> <span id="modal-camp-slots"></span></div>
+            <div><i class="fa-solid fa-hand-holding-heart text-primary me-2"></i> <strong>Volunteer Support:</strong> <span id="modal-camp-volunteers"></span></div>
+          </div>
+        </div>
+
+        <div class="mb-3">
+          <h4 class="font-bold text-sm mb-1">About this Blood Drive</h4>
+          <p class="text-sm text-muted" id="modal-camp-desc"></p>
+        </div>
+
+        <div class="text-xs text-muted" id="modal-camp-contact"></div>
+      </div>
+      <div class="modal-footer">
+        <button type="button" class="btn btn-outline" data-close-modal="camp-details-modal">Close</button>
+        <button type="button" class="btn btn-primary" id="modal-camp-book-btn">
+          <i class="fa-solid fa-ticket me-2"></i> Book Appointment Now
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Modal 2: Appointment Booking Modal -->
+  <div class="modal-backdrop" id="booking-modal" role="dialog" aria-modal="true" aria-hidden="true">
+    <div class="modal-dialog modal-lg">
+      <div class="modal-header">
+        <h3 class="modal-title"><i class="fa-solid fa-ticket text-primary me-2"></i> Book Blood Donation Appointment</h3>
+        <button type="button" class="modal-close-btn" data-close-modal="booking-modal">&times;</button>
+      </div>
+      <form id="booking-appointment-form" novalidate>
+        <div class="modal-body">
+          <div class="form-group">
+            <label class="form-label">Select Blood Donation Camp *</label>
+            <select name="campId" id="booking-camp-select" class="form-select" required>
+              <!-- Populated dynamically -->
+            </select>
+          </div>
+
+          <!-- Quick Preview of Camp -->
+          <div id="booking-camp-quick-info" style="display: none; margin-bottom: 1.25rem;"></div>
+
+          <div class="form-group" style="display: grid; grid-template-columns: 1fr 1fr; gap: 1rem;">
+            <div>
+              <label class="form-label">Donor Full Name *</label>
+              <input type="text" name="donorName" class="form-control" placeholder="e.g. Aarav Sharma" required>
+            </div>
+            <div>
+              <label class="form-label">Blood Group *</label>
+              <select name="bloodGroup" class="form-select" required>
+                <option value="">Select Blood Group...</option>
+                <option value="A+">A+</option>
+                <option value="A-">A-</option>
+                <option value="B+">B+</option>
+                <option value="B-">B-</option>
+                <option value="AB+">AB+</option>
+                <option value="AB-">AB-</option>
+                <option value="O+">O+</option>
+                <option value="O-">O-</option>
+              </select>
+            </div>
+          </div>
+
+          <div class="form-group" style="display: grid; grid-template-columns: 1fr 1fr; gap: 1rem;">
+            <div>
+              <label class="form-label">Phone Number (+91) *</label>
+              <input type="tel" name="donorPhone" class="form-control" placeholder="98XXXXXXXX" maxlength="10" required>
+            </div>
+            <div>
+              <label class="form-label">Email Address *</label>
+              <input type="email" name="donorEmail" class="form-control" placeholder="donor@example.com" required>
+            </div>
+          </div>
+
+          <div class="form-group">
+            <label class="form-label">Appointment Date</label>
+            <input type="date" name="appointmentDate" id="booking-date-input" class="form-control" readonly>
+          </div>
+
+          <div class="form-group">
+            <label class="form-label">Choose Available Time Slot *</label>
+            <div class="slot-chips-grid" id="booking-slots-container">
+              <!-- Populated dynamically by bookings.js -->
+            </div>
+          </div>
+        </div>
+        <div class="modal-footer">
+          <button type="button" class="btn btn-outline" data-close-modal="booking-modal">Cancel</button>
+          <button type="submit" class="btn btn-primary">
+            <i class="fa-solid fa-check-circle me-1"></i> Confirm Appointment
+          </button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- Modal 3: Digital Appointment Pass Modal -->
+  <div class="modal-backdrop" id="appointment-pass-modal" role="dialog" aria-modal="true" aria-hidden="true">
+    <div class="modal-dialog modal-lg">
+      <div class="modal-header">
+        <h3 class="modal-title text-success"><i class="fa-solid fa-circle-check me-2"></i> Appointment Confirmed</h3>
+        <button type="button" class="modal-close-btn" data-close-modal="appointment-pass-modal">&times;</button>
+      </div>
+      <div class="modal-body">
+        <!-- Printable Pass Document -->
+        <div class="appointment-pass-wrap" id="printable-pass-area">
+          <div class="pass-header">
+            <div>
+              <div class="pass-brand">Pulse<span>Connect</span></div>
+              <div class="text-xs text-muted">Community Blood Donation Pass &bull; Every Drop Connects a Life</div>
+            </div>
+            <div class="text-right">
+              <span class="pass-id-tag" id="pass-booking-id">BK-2026-XXXX</span>
+              <div class="text-xs text-muted mt-1" id="pass-booked-at">Issued Today</div>
+            </div>
+          </div>
+
+          <div class="pass-body-grid">
+            <div>
+              <table class="pass-details-table">
+                <tr>
+                  <td>Donor Name:</td>
+                  <td><strong id="pass-donor-name"></strong></td>
+                </tr>
+                <tr>
+                  <td>Blood Group:</td>
+                  <td><span class="blood-badge" id="pass-blood-group"></span></td>
+                </tr>
+                <tr>
+                  <td>Donation Camp:</td>
+                  <td><strong id="pass-camp-name"></strong></td>
+                </tr>
+                <tr>
+                  <td>Venue Location:</td>
+                  <td id="pass-venue"></td>
+                </tr>
+                <tr>
+                  <td>Date &amp; Time Slot:</td>
+                  <td><strong class="text-primary"><span id="pass-date"></span> at <span id="pass-time"></span></strong></td>
+                </tr>
+                <tr>
+                  <td>Status:</td>
+                  <td><span class="badge badge-success" id="pass-status">Confirmed</span></td>
+                </tr>
+                <tr>
+                  <td>Contact Phone:</td>
+                  <td id="pass-masked-phone"></td>
+                </tr>
+              </table>
+            </div>
+
+            <!-- Demo QR Code Graphic Element -->
+            <div class="pass-qr-box">
+              <div class="pass-qr-visual" aria-label="Demo QR Identifier Graphic">
+                <!-- Clean vector visual QR placeholder -->
+                <svg viewBox="0 0 100 100" fill="currentColor">
+                  <rect x="0" y="0" width="30" height="30" rx="3" fill="#14213D"/>
+                  <rect x="6" y="6" width="18" height="18" rx="2" fill="#FFFFFF"/>
+                  <rect x="10" y="10" width="10" height="10" fill="#D62839"/>
+                  
+                  <rect x="70" y="0" width="30" height="30" rx="3" fill="#14213D"/>
+                  <rect x="76" y="6" width="18" height="18" rx="2" fill="#FFFFFF"/>
+                  <rect x="80" y="10" width="10" height="10" fill="#D62839"/>
+                  
+                  <rect x="0" y="70" width="30" height="30" rx="3" fill="#14213D"/>
+                  <rect x="6" y="76" width="18" height="18" rx="2" fill="#FFFFFF"/>
+                  <rect x="10" y="80" width="10" height="10" fill="#D62839"/>
+                  
+                  <rect x="40" y="10" width="10" height="10" fill="#14213D"/>
+                  <rect x="55" y="10" width="10" height="10" fill="#14213D"/>
+                  <rect x="40" y="25" width="20" height="10" fill="#D62839"/>
+                  <rect x="15" y="45" width="15" height="10" fill="#14213D"/>
+                  <rect x="35" y="45" width="30" height="10" fill="#14213D"/>
+                  <rect x="75" y="45" width="15" height="10" fill="#D62839"/>
+                  <rect x="40" y="65" width="15" height="15" fill="#14213D"/>
+                  <rect x="65" y="65" width="25" height="10" fill="#14213D"/>
+                  <rect x="75" y="80" width="15" height="15" fill="#D62839"/>
+                </svg>
+              </div>
+              <div class="pass-qr-caption">DEMO IDENTIFIER</div>
+              <div class="text-xs text-muted" style="font-size: 0.6rem;">Check-in Simulation Code</div>
+            </div>
+          </div>
+
+          <div class="pass-footer-notice">
+            <strong>Donor Instructions:</strong> Please arrive 10 minutes prior to your slot. Have a light meal and drink plenty of water. Bring a valid government photo ID.
+          </div>
+        </div>
+      </div>
+      <div class="modal-footer">
+        <button type="button" class="btn btn-outline" data-close-modal="appointment-pass-modal">Done</button>
+        <button type="button" class="btn btn-primary" onclick="PulseBookings.printPass()">
+          <i class="fa-solid fa-print me-2"></i> Print / Download Pass
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Modal 4: Post Emergency SOS Request Modal -->
+  <div class="modal-backdrop" id="sos-request-modal" role="dialog" aria-modal="true" aria-hidden="true">
+    <div class="modal-dialog modal-lg">
+      <div class="modal-header">
+        <h3 class="modal-title text-danger"><i class="fa-solid fa-triangle-exclamation me-2"></i> Post Emergency SOS Blood Request</h3>
+        <button type="button" class="modal-close-btn" data-close-modal="sos-request-modal">&times;</button>
+      </div>
+      <form id="sos-request-form" novalidate>
+        <div class="modal-body">
+          <div class="form-group" style="display: grid; grid-template-columns: 1.5fr 1fr; gap: 1rem;">
+            <div>
+              <label class="form-label">Patient / Recipient Name *</label>
+              <input type="text" name="patientName" class="form-control" placeholder="e.g. Master Devansh Roy" required>
+            </div>
+            <div>
+              <label class="form-label">Required Blood Group *</label>
+              <select name="bloodGroup" class="form-select" required>
+                <option value="">Select Blood Group...</option>
+                <option value="O-">O- (Universal Red Cell)</option>
+                <option value="O+">O+</option>
+                <option value="A-">A-</option>
+                <option value="A+">A+</option>
+                <option value="B-">B-</option>
+                <option value="B+">B+</option>
+                <option value="AB-">AB-</option>
+                <option value="AB+">AB+</option>
+              </select>
+            </div>
+          </div>
+
+          <div class="form-group" style="display: grid; grid-template-columns: 1fr 1fr 1fr; gap: 1rem;">
+            <div>
+              <label class="form-label">Units Needed *</label>
+              <input type="number" name="unitsRequired" class="form-control" min="1" max="10" placeholder="2" required>
+            </div>
+            <div>
+              <label class="form-label">Urgency Level *</label>
+              <select name="urgency" class="form-select" required>
+                <option value="Critical">Critical (Immediate Surgery/ICU)</option>
+                <option value="High">High (Within 24 Hours)</option>
+                <option value="Moderate">Moderate (Scheduled Transfusion)</option>
+              </select>
+            </div>
+            <div>
+              <label class="form-label">Required By Date *</label>
+              <input type="date" name="requiredByDate" class="form-control" required>
+            </div>
+          </div>
+
+          <div class="form-group">
+            <label class="form-label">Hospital Name &amp; Unit / Ward *</label>
+            <input type="text" name="hospitalName" class="form-control" placeholder="e.g. Apollo Hospital, Trauma ICU, Block B" required>
+          </div>
+
+          <div class="form-group" style="display: grid; grid-template-columns: 1fr 1fr; gap: 1rem;">
+            <div>
+              <label class="form-label">City *</label>
+              <input type="text" name="city" class="form-control" placeholder="e.g. Mumbai" required>
+            </div>
+            <div>
+              <label class="form-label">PIN Code *</label>
+              <input type="text" name="pinCode" class="form-control" placeholder="400032" maxlength="6" required>
+            </div>
+          </div>
+
+          <div class="form-group" style="display: grid; grid-template-columns: 1fr 1fr; gap: 1rem;">
+            <div>
+              <label class="form-label">Contact Person / Attendant *</label>
+              <input type="text" name="contactPerson" class="form-control" placeholder="Dr. Nair / Family Member" required>
+            </div>
+            <div>
+              <label class="form-label">Emergency Helpline Number *</label>
+              <input type="tel" name="contactPhone" class="form-control" placeholder="98XXXXXXXX" maxlength="10" required>
+            </div>
+          </div>
+
+          <div class="form-group">
+            <label class="form-label">Clinical Notes / Transfusion Context</label>
+            <textarea name="notes" class="form-control" placeholder="Briefly specify medical diagnosis or surgical context (e.g. cardiac bypass standby, pediatric anemia)..."></textarea>
+          </div>
+        </div>
+        <div class="modal-footer">
+          <button type="button" class="btn btn-outline" data-close-modal="sos-request-modal">Cancel</button>
+          <button type="submit" class="btn btn-danger">
+            <i class="fa-solid fa-bullhorn me-1"></i> Broadcast SOS Request
+          </button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- Modal 5: SOS Compatible Donors Match Modal -->
+  <div class="modal-backdrop" id="compatible-donors-modal" role="dialog" aria-modal="true" aria-hidden="true">
+    <div class="modal-dialog modal-lg">
+      <div class="modal-header">
+        <h3 class="modal-title"><i class="fa-solid fa-users-viewfinder text-primary me-2"></i> Compatible Donor Matcher</h3>
+        <button type="button" class="modal-close-btn" data-close-modal="compatible-donors-modal">&times;</button>
+      </div>
+      <div class="modal-body">
+        <div class="card p-3 mb-3" style="background: var(--bg-surface-alt); border-radius: var(--radius-md);">
+          <div class="d-flex justify-content-between flex-wrap gap-2 text-sm">
+            <div><strong>Request ID:</strong> <span id="match-modal-req-id"></span></div>
+            <div><strong>Patient:</strong> <span id="match-modal-patient" class="text-danger font-bold"></span></div>
+            <div><strong>Location:</strong> <span id="match-modal-hospital"></span></div>
+          </div>
+          <div class="mt-2 text-xs text-muted">
+            Biologically Compatible Red Cell Groups: <strong class="text-primary" id="match-modal-compat-types"></strong>
+          </div>
+        </div>
+
+        <div id="match-modal-results">
+          <!-- Populated dynamically by sos.js -->
+        </div>
+
+        <div class="compat-disclaimer-card mt-3">
+          <i class="fa-solid fa-shield-halved"></i>
+          <div>
+            <strong>Simulated Alert Action:</strong>
+            Clicking "Send SOS Alert" simulates an immediate dispatch notification in this college demo. No actual SMS or email will be transmitted to protect donor privacy.
+          </div>
+        </div>
+      </div>
+      <div class="modal-footer">
+        <button type="button" class="btn btn-outline" data-close-modal="compatible-donors-modal">Close</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Modal 6: Update SOS Status Modal -->
+  <div class="modal-backdrop" id="sos-status-modal" role="dialog" aria-modal="true" aria-hidden="true">
+    <div class="modal-dialog modal-sm">
+      <div class="modal-header">
+        <h3 class="modal-title">Update Request Status</h3>
+        <button type="button" class="modal-close-btn" data-close-modal="sos-status-modal">&times;</button>
+      </div>
+      <div class="modal-body">
+        <p class="text-sm text-muted">Updating request <strong id="sos-status-modal-id"></strong> for <span id="sos-status-modal-patient"></span>:</p>
+        <input type="hidden" id="sos-status-input-req-id">
+        <div class="form-group">
+          <label class="form-label">Request Status</label>
+          <select id="sos-status-select" class="form-select">
+            <option value="Pending">Pending (Searching Donors)</option>
+            <option value="Donor Found">Donor Found (En Route)</option>
+            <option value="Fulfilled">Fulfilled (Transfusion Complete)</option>
+            <option value="Closed">Closed</option>
+          </select>
+        </div>
+      </div>
+      <div class="modal-footer">
+        <button type="button" class="btn btn-outline" data-close-modal="sos-status-modal">Cancel</button>
+        <button type="button" class="btn btn-primary" onclick="PulseSOS.saveStatusUpdate()">Save Status</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Modal 7: Simulated Donor Contact Modal -->
+  <div class="modal-backdrop" id="simulated-contact-modal" role="dialog" aria-modal="true" aria-hidden="true">
+    <div class="modal-dialog">
+      <div class="modal-header">
+        <h3 class="modal-title"><i class="fa-solid fa-paper-plane text-primary me-2"></i> Simulate Donor Contact</h3>
+        <button type="button" class="modal-close-btn" data-close-modal="simulated-contact-modal">&times;</button>
+      </div>
+      <div class="modal-body">
+        <div class="card p-3 mb-3" style="background: var(--bg-surface-alt); border-radius: var(--radius-md);">
+          <div class="d-flex justify-content-between text-sm">
+            <div>Donor: <strong id="sim-contact-donor-name"></strong> (<span id="sim-contact-donor-blood"></span>)</div>
+            <div id="sim-contact-donor-city"></div>
+          </div>
+          <div class="text-xs text-muted mt-1">
+            Masked Destination: <span id="sim-contact-donor-masked" class="font-mono"></span>
+          </div>
+        </div>
+
+        <input type="hidden" id="sim-contact-input-donor-id">
+
+        <div class="form-group">
+          <label class="form-label">Communication Channel</label>
+          <select id="sim-contact-channel" class="form-select">
+            <option value="sms">Simulated SMS Alert</option>
+            <option value="whatsapp">Simulated WhatsApp Emergency Dispatch</option>
+            <option value="email">Simulated Priority Email Notification</option>
+          </select>
+        </div>
+
+        <div class="form-group">
+          <label class="form-label">Message Preview</label>
+          <textarea id="sim-contact-message" class="form-control" rows="4"></textarea>
+        </div>
+      </div>
+      <div class="modal-footer">
+        <button type="button" class="btn btn-outline" data-close-modal="simulated-contact-modal">Cancel</button>
+        <button type="button" class="btn btn-primary" onclick="PulseDonors.sendSimulatedContact()">
+          <i class="fa-solid fa-paper-plane me-1"></i> Trigger Simulated Dispatch
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Toast Notification Container -->
+  <div id="toast-container" class="toast-container" aria-live="polite"></div>
+
+  <!-- =========================================================================
+       JavaScript Modules (Ordered by dependency)
+       ========================================================================= -->
+  <script src="js/storage.js"></script>
+  <script src="js/utils.js"></script>
+  <script src="js/compatibility.js"></script>
+  <script src="js/eligibility.js"></script>
+  <script src="js/donors.js"></script>
+  <script src="js/drives.js"></script>
+  <script src="js/bookings.js"></script>
+  <script src="js/organizer.js"></script>
+  <script src="js/inventory.js"></script>
+  <script src="js/sos.js"></script>
+  <script src="js/app.js"></script>
+</body>
+</html>
